@@ -2,38 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IIM Kozhikode · Marketing Simulation — VYUHA</title>
-<!-- CLASS LINK: change only the address on the next line when the class server restarts -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYUHA · IIM Kozhikode Marketing Simulation</title>
+<meta name="description" content="VYUHA — AI-powered Segmentation, Targeting & Positioning simulation. IIM Kozhikode.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0f3d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231a0f3d'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M20 4.5a15.5 15.5 0 1 1-14.7 10.6' stroke='%23f59e0b' stroke-width='2.6'/%3E%3Cpath d='M20 9.5a10.5 10.5 0 1 0 10.3 8.4' stroke='%23c4b5fd' stroke-width='2.4'/%3E%3Cpath d='M20 14.5a5.5 5.5 0 1 1-5.2 3.8' stroke='%23fde68a' stroke-width='2.2'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+<!-- Fallback class-server address. Normally the server writes its current address into link.json by itself. -->
+<base href="/iimk-marketing-simulation/">
 <script>window.CLASS_URL = "https://itunes-los-belong-oct.trycloudflare.com";</script>
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;
-    background:radial-gradient(1000px 500px at 10% -10%,#4c1d95 0%,transparent 60%),radial-gradient(800px 500px at 100% 0%,#9a3412 0%,transparent 55%),#1a0f3d}
-  .box{text-align:center;padding:32px;max-width:460px}
-  h1{font-size:28px;margin:14px 0 6px}
-  p{opacity:.8;line-height:1.5}
-  a{color:#fbbf24;font-weight:700}
-  .spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.25);border-top-color:#fbbf24;border-radius:50%;margin:18px auto;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
+  html,body{margin:0;height:100%;background:#0f0a24;overflow:hidden}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#f6f5fb;opacity:0;transition:opacity .25s}
+  #app.on{opacity:1}
+  #cover{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;
+    background:radial-gradient(1000px 500px at 10% -10%,#4c1d95 0%,transparent 60%),radial-gradient(900px 500px at 110% 110%,#9a3412 0%,transparent 55%),#140b33;transition:opacity .3s}
+  #cover.gone{opacity:0;pointer-events:none}
+  .card{max-width:460px}
+  .brand{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:800;font-size:28px;letter-spacing:.06em}
+  .brand small{display:block;font-size:12px;font-weight:500;letter-spacing:.02em;color:#c4b5fd;text-align:left}
+  .spin{width:34px;height:34px;margin:26px auto 14px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#f59e0b;animation:r 1s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  p{color:#ddd6fe;line-height:1.55;margin:.4em 0}
+  .msg h2{margin:22px 0 6px;font-size:20px}
+  .btn{display:inline-block;margin-top:16px;padding:10px 20px;border-radius:10px;background:#f59e0b;color:#1a0f3d;font-weight:700;border:0;cursor:pointer;font-size:15px}
+  .credit{position:fixed;left:0;right:0;bottom:14px;font-size:12px;color:#a78bfa;text-align:center}
+  .hide{display:none}
 </style>
 </head>
 <body>
-<div class="box">
-  <svg viewBox="0 0 40 40" width="56" height="56" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1a0f3d"/><g fill="none" stroke-linecap="round"><path d="M20 4.5a15.5 15.5 0 1 1-14.7 10.6" stroke="#f59e0b" stroke-width="2.8"/><path d="M20 9.5a10.5 10.5 0 1 0 10.3 8.4" stroke="#c4b5fd" stroke-width="2.6"/><path d="M20 14.5a5.5 5.5 0 1 1-5.2 3.8" stroke="#fde68a" stroke-width="2.4"/></g><circle cx="20" cy="20" r="2.4" fill="#fff"/></svg>
-  <h1>VYUHA · Marketing Simulation</h1>
-  <p>IIM Kozhikode — opening the simulation…</p>
-  <div class="spin"></div>
-  <p style="font-size:13px">Not opening? <a id="go" href="#">Click here</a>.<br>If it still does not load, the class server is not running yet — please ask your instructor.</p>
-  <p style="font-size:12px;opacity:.6;margin-top:24px">Prepared by Prof. Sreejesh S, Associate Professor, IIM Kozhikode</p>
+<div id="cover">
+  <div class="card">
+    <div class="brand"><svg viewBox="0 0 40 40" width="46" height="46" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="40" height="40" rx="10" fill="#1a0f3d"/><g fill="none" stroke-linecap="round"><path d="M20 4.5a15.5 15.5 0 1 1-14.7 10.6" stroke="url(#vg)" stroke-width="2.6"/><path d="M20 9.5a10.5 10.5 0 1 0 10.3 8.4" stroke="#c4b5fd" stroke-width="2.4"/><path d="M20 14.5a5.5 5.5 0 1 1-5.2 3.8" stroke="#fde68a" stroke-width="2.2"/></g><circle cx="20" cy="20" r="2.2" fill="#fff"/></svg>
+      <div>VYUHA<small>IIM Kozhikode · Marketing Simulation</small></div></div>
+    <div id="loading"><div class="spin"></div><p>Opening the simulation…</p></div>
+    <div id="down" class="msg hide">
+      <h2>The class is not open right now</h2>
+      <p>The simulation opens when your instructor starts the session. If class has started, wait a moment and try again.</p>
+      <button class="btn" onclick="location.reload()">Try again</button>
+    </div>
+  </div>
+  <div class="credit">Prepared by Prof. Sreejesh S, Associate Professor, IIM Kozhikode</div>
 </div>
+<iframe id="app" title="VYUHA simulation" allow="clipboard-read; clipboard-write; fullscreen" referrerpolicy="origin"></iframe>
 <script>
-  // keep any path (e.g. /instructor) and query (e.g. ?code=…&team=…) the visitor arrived with
-  // works for .../iimk-marketing-simulation/instructor (served by 404.html) and for ?code=…&team=…
-  var path = location.pathname.replace(/^\/iimk-marketing-simulation/, '').replace(/index\.html$/, '') || '/';
-  if (path.charAt(0) !== '/') path = '/' + path;
-  var target = window.CLASS_URL.replace(/\/$/, '') + path + location.search;
-  document.getElementById('go').href = target;
-  setTimeout(function () { location.replace(target); }, 600);
+(function () {
+  var BASE = '/iimk-marketing-simulation';
+  var here = location.pathname.indexOf(BASE) === 0 ? location.pathname.slice(BASE.length) : location.pathname;
+  var route = (here || '/') + location.search + location.hash;
+  var frame = document.getElementById('app'), cover = document.getElementById('cover');
+  var server = '';
+
+  function show(id) { document.getElementById('loading').className = id === 'loading' ? '' : 'hide'; document.getElementById('down').className = id === 'down' ? 'msg' : 'msg hide'; }
+  function withTimeout(p, ms) { return Promise.race([p, new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, ms); })]); }
+  function alive(url) { return withTimeout(fetch(url + '/api/meta', { cache: 'no-store' }), 8000).then(function (r) { return r.ok; }).catch(function () { return false; }); }
+
+  function open(url) {
+    server = url.replace(/\/$/, '');
+    frame.onload = function () { frame.className = 'on'; cover.className = 'gone'; };
+    frame.src = server + route;
+  }
+
+  // The server tells us which page it is on, so the address bar and refresh stay on that page.
+  addEventListener('message', function (e) {
+    if (!server || e.origin !== server || !e.data || e.data.vyuha !== 'route') return;
+    var p = String(e.data.path || '/');
+    if (p.charAt(0) !== '/') return;
+    try { history.replaceState(null, '', BASE + p); } catch (x) {}
+    if (e.data.title) document.title = String(e.data.title).slice(0, 120);
+  });
+
+  withTimeout(fetch('link.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }), 6000)
+    .catch(function () { return {}; })
+    .then(function (j) {
+      var candidates = [j && j.url, window.CLASS_URL].filter(function (u, i, a) { return u && /^https:\/\//.test(u) && a.indexOf(u) === i; });
+      (function next(i) {
+        if (i >= candidates.length) { show('down'); return; }
+        alive(candidates[i]).then(function (ok) { ok ? open(candidates[i]) : next(i + 1); });
+      })(0);
+    });
+})();
 </script>
 </body>
 </html>
