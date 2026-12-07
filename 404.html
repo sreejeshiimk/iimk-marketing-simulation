@@ -65,7 +65,20 @@
   }
 
   // The server tells us which page it is on, so the address bar and refresh stay on that page.
+  // If the class server moved (tunnel restarted → new address in link.json), switch to it automatically.
+  var checking = false;
+  function recheck() {
+    if (checking) return; checking = true;
+    fetch('link.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      .then(function (j) {
+        var u = j && j.url && /^https:\/\//.test(j.url) ? j.url.replace(/\/$/, '') : '';
+        if (!u || u === server) { checking = false; return; }
+        alive(u).then(function (ok) { checking = false; if (ok) { var keep = location.pathname.slice(BASE.length) || '/'; route = (keep.charAt(0) === '/' ? keep : '/' + keep) + location.search + location.hash; open(u); } });
+      });
+  }
+  setInterval(function () { if (server && !document.hidden) alive(server).then(function (ok) { if (!ok) recheck(); }); }, 45000);
   addEventListener('message', function (e) {
+    if (server && e.origin === server && e.data && e.data.vyuha === 'down') { recheck(); return; }
     if (!server || e.origin !== server || !e.data || e.data.vyuha !== 'route') return;
     var p = String(e.data.path || '/');
     if (p.charAt(0) !== '/') return;
